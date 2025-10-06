@@ -79,11 +79,11 @@ group by
 ORDER BY
     address.region;
 
--- Запрос №6. Добавить доступность тарифа "Особый+" по "Брянская область" с абонентской платой 301 р.
+-- Запрос №6. Добавить доступность тарифа "Супер+" по "Брянская область" с абонентской платой 301 р.
 INSERT INTO
     region_tariff( tariff_id , region , cost )
 VALUES
-    ( ( SELECT id FROM tariff WHERE tariff.name = 'Особый+' ) , 'Брянская область' , 301 );
+    ( ( SELECT id FROM tariff WHERE tariff.name = 'Супер+' ) , 'Брянская область' , 301 );
 
 -- Запрос №7. Изменить абонентскую плату тарифа "Особый+" в "Брянская область" на 101 р.
 UPDATE
@@ -91,7 +91,7 @@ UPDATE
 SET
     cost = 101
 WHERE
-    tariff_id = ( SELECT id FROM tariff WHERE tariff.name = 'Особый+' ) AND
+    tariff_id = ( SELECT id FROM tariff WHERE tariff.name = 'Супер+' ) AND
 	region = 'Брянская область' ;
 
 -- Запрос №8. Пополнение баланса на 1000 р по договору №19
